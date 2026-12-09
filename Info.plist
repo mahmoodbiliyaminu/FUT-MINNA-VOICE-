@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>FUT Minna Voice</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>fut_minna_voice</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+
+	<!-- Offline Mesh & Voice Permissions (Required for App Store & MultipeerConnectivity) -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>FUT Minna Voice uses Bluetooth to discover and relay offline voice notes to nearby students without internet or mobile data.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>FUT Minna Voice uses Bluetooth peripheral mode to advertise your presence to nearby peers in lecture halls and hostels.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>FUT Minna Voice uses the local peer-to-peer Wi-Fi and Bluetooth mesh to exchange voice notes directly between phones with no router.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>FUT Minna Voice needs microphone access so you can record and send offline voice notes up to 60 seconds.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_fut-minna-voice._tcp</string>
+		<string>_fut-minna-voice._udp</string>
+	</array>
+</dict>
+</plist>
