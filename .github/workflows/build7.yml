@@ -1,0 +1,76 @@
+name: FUT Minna Voice - FRESH BUILD
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.3'
+          channel: 'stable'
+      - name: Create App
+        run: |
+          flutter create --project-name futminna_voice .
+          cat > pubspec.yaml <<'EOF'
+          name: futminna_voice
+          description: FUT Minna Voice
+          publish_to: 'none'
+          version: 1.0.0+1
+          environment:
+            sdk: '>=3.0.0 <4.0.0'
+          dependencies:
+            flutter:
+              sdk: flutter
+            flutter_tts: ^4.0.2
+            speech_to_text: ^7.0.0
+          flutter:
+            uses-material-design: true
+          EOF
+          cat > lib/main.dart <<'EOF'
+          import 'package:flutter/material.dart';
+          import 'package:flutter_tts/flutter_tts.dart';
+          import 'package:speech_to_text/speech_to_text.dart';
+          void main(){runApp(MaterialApp(home: VoicePage(), debugShowCheckedModeBanner:false));}
+          class VoicePage extends StatefulWidget{const VoicePage({super.key}); @override State<VoicePage> createState()=>_VoicePageState();}
+          class _VoicePageState extends State<VoicePage>{
+            final FlutterTts tts=FlutterTts();
+            final SpeechToText stt=SpeechToText();
+            String text="Tap MIC and Speak";
+            bool listening=false;
+            Future<void> speak(String t) async {await tts.setLanguage("en-NG"); await tts.speak(t);}
+            Future<void> listen() async {
+              bool ok=await stt.initialize();
+              if(!ok) return;
+              setState(()=>listening=true);
+              await stt.listen(onResult:(r){setState(()=>text=r.recognizedWords);});
+            }
+            @override Widget build(BuildContext context){
+              return Scaffold(appBar: AppBar(title: Text("FUT Minna Voice"), backgroundColor: Colors.green), body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children:[
+                Padding(padding: EdgeInsets.all(20), child: Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize:22))),
+                ElevatedButton(onPressed:()=>speak("Welcome to Federal University of Technology Minna"), child: Text("🔊 SPEAK")),
+                SizedBox(height:10),
+                ElevatedButton(onPressed: listening?(){stt.stop(); setState(()=>listening=false);} : listen, child: Text(listening?"🛑 STOP":"🎤 MIC")),
+                SizedBox(height:10),
+                ElevatedButton(onPressed:()=>speak(text), child: Text("🔁 REPEAT")),
+              ])));
+            }
+          }
+          EOF
+      - name: Fix minSdk
+        run: |
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/g' android/app/build.gradle.kts || true
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/g' android/app/build.gradle || true
+      - name: Build APK
+        run: flutter pub get && flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FUT-Minna-Voice-FRESH
+          path: build/app/outputs/flutter-apk/app-release.apk
